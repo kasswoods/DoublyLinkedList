@@ -1,0 +1,39 @@
+class LNode:
+    def __init__(self, value, k, nxt, previous):
+        self.value = value, self.k = ,self.next = nxt,self.previous = previous
+class CircleQ:
+    def __init__(self,k: int):
+        self.space = k #max num of values 
+        self.left = LNode(0,None,None)
+        self.right = LNode(0,None, self.left)
+        self.left.next = self.right 
+
+    def enQueue(self, value: int) -> bool:
+        if self.space == 0 : return False
+        current = LNode(value, self.right, self.right.previous)
+        self.right.previous.next = current
+        self.right.prvious = current 
+        self.space -=1
+        return True 
+        
+    def deQueue(self) -> bool:
+        if self.isEmpty(): return False
+        self.left.next = self.left.next.next
+        self.left.next.previous = self.left
+        self.space +=1
+        return True
+        
+    def Front(self) -> int:
+        if self.isEmpty(): return -1
+        return self.left.next.value
+    def Rear(self) -> int:
+        if self.isEmpty(): return -1
+        return self.right.previous.value
+    def isEmpty(self) -> bool:
+        if self.left.next == self.right:
+            return True
+    def isFull(self) -> bool:
+        if self.space == 0:
+            return True 
+
+
